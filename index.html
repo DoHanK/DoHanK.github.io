@@ -117,8 +117,9 @@
       background-image:
         linear-gradient(90deg, rgba(14,17,23,0.94) 0%, rgba(14,17,23,0.76) 44%, rgba(14,17,23,0.22) 100%),
         url("portfolio-assets/image6.jpg");
-      background-size: cover;
-      background-position: center 38%;
+      background-size: cover, min(78vw, 980px) auto;
+      background-repeat: no-repeat;
+      background-position: center, right 8% center;
     }
 
     .hero::after {
@@ -390,6 +391,14 @@
       border-radius: 8px;
       overflow: hidden;
       background: var(--surface);
+      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+    }
+
+    .deep-card:hover,
+    .deep-card:focus-within {
+      border-color: rgba(72,185,255,0.62);
+      background: #19202b;
+      transform: translateY(-3px);
     }
 
     .deep-card img {
@@ -400,7 +409,7 @@
       cursor: zoom-in;
     }
 
-    .deep-card div {
+    .deep-body {
       padding: 18px;
     }
 
@@ -413,6 +422,44 @@
       margin: 0;
       color: var(--muted);
       font-size: 15px;
+    }
+
+    .problem-label {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 4px 7px;
+      border: 1px solid rgba(255,209,102,0.34);
+      border-radius: 6px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .solution-panel {
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 260ms ease, margin-top 260ms ease, opacity 180ms ease;
+    }
+
+    .deep-card:hover .solution-panel,
+    .deep-card:focus-within .solution-panel {
+      max-height: 260px;
+      margin-top: 14px;
+      opacity: 1;
+    }
+
+    .solution-panel h4 {
+      margin: 0 0 7px;
+      color: var(--green);
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .solution-panel p {
+      color: #dce4ee;
     }
 
     .timeline {
@@ -572,7 +619,8 @@
         background-image:
           linear-gradient(180deg, rgba(14,17,23,0.58) 0%, rgba(14,17,23,0.92) 68%),
           url("portfolio-assets/image6.jpg");
-        background-position: center top;
+        background-size: cover, min(92vw, 520px) auto;
+        background-position: center, center 24px;
       }
 
       .section-head,
@@ -839,46 +887,76 @@
           <p>포트폴리오의 핵심 장점인 문제 발견, 해결 과정, 결과를 별도 섹션으로 뽑았습니다.</p>
         </div>
         <div class="deep-grid">
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image18.png" alt="Colony 공간 분할 렌더링 화면">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>병렬 렌더링 구조</h3>
-              <p>스레드 생성과 소멸 오버헤드를 줄이기 위해 스레드풀을 구성하고, QuadTree를 병렬 작업 단위로 활용했습니다.</p>
+              <p>렌더링 대상이 많아질수록 매 프레임 처리량이 늘고, 스레드를 즉석에서 생성하면 오히려 비용이 커지는 문제가 있었습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>스레드풀을 먼저 구성해 생성/소멸 오버헤드를 줄이고, QuadTree 노드를 병렬 작업 단위로 나눠 렌더링 부하를 분산했습니다.</p>
+              </div>
             </div>
           </article>
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image20.png" alt="Colony 성능 비교 표">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>성능 비교와 검증</h3>
-              <p>개선 전후 싱글스레드, 멀티스레드 결과를 표로 비교해 최적화 효과를 수치로 확인했습니다.</p>
+              <p>최적화가 실제로 의미 있는 개선인지 감이 아니라 측정 가능한 기준으로 확인해야 했습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>싱글스레드와 멀티스레드 결과를 같은 조건에서 비교하고, 개선 전후 수치를 표로 정리해 병목 완화 효과를 검증했습니다.</p>
+              </div>
             </div>
           </article>
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image21.png" alt="캡슐 충돌 계산 코드">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>캡슐 충돌 전환</h3>
-              <p>OBB 모서리 끼임 문제를 거리 기반 캡슐 충돌로 바꾸고 슬라이딩 이동을 적용했습니다.</p>
+              <p>OBB 기반 충돌에서 캐릭터가 벽 모서리에 끼거나 이동 방향이 부자연스럽게 막히는 문제가 발생했습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>캐릭터 충돌을 거리 기반 캡슐 충돌로 전환하고, 충돌 법선에 맞춘 슬라이딩 이동을 적용해 모서리 끼임을 줄였습니다.</p>
+              </div>
             </div>
           </article>
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image23.png" alt="고스트 트레일러 최종 효과">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>고스트 트레일러</h3>
-              <p>노이즈 텍스처의 특정 UV 범위만 렌더링해 단조로운 잔상을 자연스러운 이펙트로 개선했습니다.</p>
+              <p>대시 후 잔상 효과가 단조롭게 반복되어 속도감과 타격감이 충분히 살아나지 않았습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>노이즈 텍스처의 특정 UV 범위만 렌더링하도록 조정해 잔상 모양에 변화를 주고, 움직임이 더 자연스럽게 보이도록 개선했습니다.</p>
+              </div>
             </div>
           </article>
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image25.png" alt="Grid Navigation 아이디어">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>Navigation Bake</h3>
-              <p>실시간 충돌 검사 비용을 줄이기 위해 이동 가능 여부를 미리 저장하고 필요할 때 불러오는 방식으로 바꿨습니다.</p>
+              <p>AI 이동 경로를 계산할 때마다 실시간 충돌 검사를 수행해 탐색 비용이 커지는 문제가 있었습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>맵의 이동 가능 여부를 그리드 데이터로 미리 저장하고 필요할 때 불러오는 Navigation Bake 방식으로 검사 비용을 줄였습니다.</p>
+              </div>
             </div>
           </article>
-          <article class="deep-card">
+          <article class="deep-card" tabindex="0">
             <img src="portfolio-assets/image33.png" alt="채팅 저장 기능 화면">
-            <div>
+            <div class="deep-body">
+              <span class="problem-label">Problem</span>
               <h3>채팅 저장 기능</h3>
-              <p>서버에서 유저 간 채팅을 수집하고 주기적으로 파일에 저장하도록 구현했습니다.</p>
+              <p>서버 운영 중 유저 간 채팅 기록을 추적하고 보존할 수 있는 저장 흐름이 필요했습니다.</p>
+              <div class="solution-panel">
+                <h4>How I Solved It</h4>
+                <p>서버에서 채팅 메시지를 수집한 뒤 일정 주기로 파일에 기록하도록 구현해 로그 확인과 사후 분석이 가능하게 만들었습니다.</p>
+              </div>
             </div>
           </article>
         </div>
