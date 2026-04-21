@@ -233,6 +233,11 @@
       color: var(--muted);
     }
 
+    .impact-copy {
+      max-width: none;
+      white-space: nowrap;
+    }
+
     .metric-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -634,6 +639,10 @@
         align-items: start;
       }
 
+      .impact-copy {
+        white-space: normal;
+      }
+
       .metric-grid,
       .deep-grid,
       .other-grid {
@@ -713,7 +722,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="impact-title">Impact First</h2>
-          <p>채용 담당자가 빠르게 판단할 수 있도록 성과, 역할, 기술 깊이를 먼저 배치했습니다.</p>
+          <p class="impact-copy">채용 담당자가 빠르게 판단할 수 있도록 성과, 역할, 기술 깊이를 먼저 배치했습니다.</p>
         </div>
         <div class="metric-grid">
           <article class="metric">
@@ -805,13 +814,13 @@
 
         <article class="project">
           <div class="project-copy">
-            <div class="project-kicker">DirectX 12 · Winsock · IOCP</div>
+            <div class="project-kicker">DirectX 12 · Winsock · TCP</div>
             <h3>Tank Boy</h3>
             <p>3인 팀 전차 TPS 게임. 메인 클라이언트 개발과 서브 서버 개발을 맡아 UI 시스템, 서버 패킷 적용, 이동 및 탄도 동기화를 구현했습니다.</p>
             <div class="tags">
               <span class="tag">DirectX 12</span>
               <span class="tag">Winsock</span>
-              <span class="tag">IOCP</span>
+              <span class="tag">TCP</span>
               <span class="tag">Interpolation</span>
             </div>
             <ul class="bullets">
